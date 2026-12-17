@@ -171,7 +171,7 @@ function _radware_sigcompress_encode_impl!(sig_out::AbstractVector{UInt8}, sig_i
         end
 
         if (bp > 0) @_pincr(iso) end
-        if ((iso - 1)%2 > 0) @_pincr(iso) end     # make sure iso is even for 4-byte padding
+        if ((iso - 1)%2 > 0) _set_hton_u16!(sig_out, @_pincr(iso), 0) end     # zero padding to a multiple of 4 bytes
 
         resize!(sig_out, 2 * (iso - 1))   # number of shorts in compressed signal data
     end

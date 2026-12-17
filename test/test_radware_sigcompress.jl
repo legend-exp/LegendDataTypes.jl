@@ -33,4 +33,8 @@ using EncodedArrays
     for n in 0:5
         @test Array(data[1:n] |> RadwareSigcompress(Int16)) == data[1:n]
     end
+
+    # the padding is zero, independent of the previous buffer content
+    encoded = EncodedArrays.encode_data!(fill(0xff, 24), RadwareSigcompress(Int16), Int16[0, 1, 0])
+    @test encoded[end-1:end] == [0x00, 0x00]
 end
