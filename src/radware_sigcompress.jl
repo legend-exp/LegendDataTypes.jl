@@ -56,7 +56,8 @@ function _radware_sigcompress_encode_impl!(sig_out::AbstractVector{UInt8}, sig_i
     @inbounds begin
         sig_len_in = length(eachindex(sig_in))
 
-        max_output_len = 4 * sig_len_in
+        # The headers and padding need more than 4 bytes per sample for signals of up to 5 samples (at most 24 bytes)
+        max_output_len = max(4 * sig_len_in, 24)
         if (length(eachindex(sig_out)) < max_output_len)
             resize!(sig_out, max_output_len)
         end
